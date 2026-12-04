@@ -16,7 +16,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import auth, projects
+from app.api.routes import auth, projects, classroom
 from app.core.config import get_settings
 from app.core.hooks import run_lifespan_startup
 from app.database.session import init_db, close_db
@@ -75,6 +75,7 @@ app.add_middleware(
 # Include routers
 app.include_router(auth.router, prefix="/api/auth", tags=["authentication"])
 app.include_router(projects.router, prefix="/api/projects", tags=["projects"])
+app.include_router(classroom.router, prefix="/api/classrooms", tags=["classrooms"])
 
 # Health check endpoints
 @app.get("/")
