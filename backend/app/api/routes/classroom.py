@@ -204,6 +204,25 @@ class ExerciseRubricResponse(BaseModel):
         from_attributes = True
 
 
+class ExerciseGroupAssignmentCreate(BaseModel):
+    group_id: uuid.UUID
+
+
+class ExerciseGroupAssignmentResponse(BaseModel):
+    id: uuid.UUID
+    exercise_id: uuid.UUID
+    group_id: uuid.UUID
+    assigned_at: datetime
+    assigned_by: Optional[uuid.UUID]
+
+    class Config:
+        from_attributes = True
+
+
+class ExerciseGroupAssignmentDetailResponse(ExerciseGroupAssignmentResponse):
+    group: ClassroomGroupResponse
+
+
 class ExerciseResponse(ExerciseBase):
     id: uuid.UUID
     classroom_id: uuid.UUID
@@ -929,6 +948,112 @@ async def remove_group_member(
         raise HTTPException(status_code=404, detail="Member not found")
 
     await session.delete(member)
+    await session.commit()
+
+
+# ============================================================
+# Exercise Group Assignment
+# ============================================================
+
+@router.post("/{classroom_id}/exercises/{exercise_id}/groups", response_model=ExerciseGroupAssignmentDetailResponse, status_code=status.HTTP_201_CREATED)
+async def assign_exercise_to_group(
+    classroom_id: uuid.UUID,
+    exercise_id: uuid.UUID,
+    assignment_data: ExerciseGroupAssignmentCreate,
+    current_user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Assign exercise to a group (teacher only)."""
+    classroom = await get_classroom_or_404(session, classroom_id)
+    await check_teacher_access(session, classroom_id, current_user.id)
+
+    exercise = await session.get(Exercise, exercise_id)
+    if not exercise or exercise.classroom_id != classroom_id:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+
+    group = await session.get(ClassroomGroup, assignment_data.group_id)
+    if not group or group.classroom_id != classroom_id:
+        raise HTTPException(status_code=404, detail="Group not found")
+
+    # Check if already assigned
+    existing = await session.execute(
+        select(ExerciseGroupAssignment).where(
+            ExerciseGroupAssignment.exercise_id == exercise_id,
+            ExerciseGroupAssignment.group_id == assignment_data.group_id
+        )
+    )
+    if existing.scalar_one_or_none():
+        raise HTTPException(status_code=400, detail="Exercise already assigned to this group")
+
+    assignment = ExerciseGroupAssignment(
+        exercise_id=exercise_id,
+        group_id=assignment_data.group_id,
+        assigned_by=current_user.id,
+    )
+    session.add(assignment)
+    await session.commit()
+    await session.refresh(assignment)
+
+    return ExerciseGroupAssignmentDetailResponse(
+        **assignment.__dict__,
+        group=ClassroomGroupResponse(**group.__dict__, member_count=0),
+    )
+
+
+@router.get("/{classroom_id}/exercises/{exercise_id}/groups", response_model=List[ExerciseGroupAssignmentDetailResponse])
+async def list_exercise_groups(
+    classroom_id: uuid.UUID,
+    exercise_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """List groups assigned to an exercise."""
+    classroom = await get_classroom_or_404(session, classroom_id)
+    await check_teacher_access(session, classroom_id, current_user.id)
+
+    exercise = await session.get(Exercise, exercise_id)
+    if not exercise or exercise.classroom_id != classroom_id:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+
+    assignments_result = await session.execute(
+        select(ExerciseGroupAssignment)
+        .options(selectinload(ExerciseGroupAssignment.group))
+        .where(ExerciseGroupAssignment.exercise_id == exercise_id)
+    )
+    assignments = assignments_result.scalars().all()
+
+    return [
+        ExerciseGroupAssignmentDetailResponse(
+            **a.__dict__,
+            group=ClassroomGroupResponse(**a.group.__dict__, member_count=0),
+        )
+        for a in assignments
+    ]
+
+
+@router.delete("/{classroom_id}/exercises/{exercise_id}/groups/{group_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def unassign_exercise_from_group(
+    classroom_id: uuid.UUID,
+    exercise_id: uuid.UUID,
+    group_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Remove exercise from group (teacher only)."""
+    classroom = await get_classroom_or_404(session, classroom_id)
+    await check_teacher_access(session, classroom_id, current_user.id)
+
+    assignment_result = await session.execute(
+        select(ExerciseGroupAssignment).where(
+            ExerciseGroupAssignment.exercise_id == exercise_id,
+            ExerciseGroupAssignment.group_id == group_id
+        )
+    )
+    assignment = assignment_result.scalar_one_or_none()
+    if not assignment:
+        raise HTTPException(status_code=404, detail="Assignment not found")
+
+    await session.delete(assignment)
     await session.commit()
 
 
