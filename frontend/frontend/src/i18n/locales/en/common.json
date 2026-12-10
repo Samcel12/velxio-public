@@ -1,0 +1,752 @@
+{
+  "header": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "nav": {
+      "home": "Home",
+      "documentation": "Documentation",
+      "examples": "Examples",
+      "editor": "Editor",
+      "about": "About",
+      "pricing": "Pricing",
+      "blog": "Blog",
+      "github": "GitHub",
+      "discord": "Discord",
+      "classroom": "For schools"
+    },
+    "auth": {
+      "signIn": "Sign in",
+      "signUp": "Sign up",
+      "myProjects": "My projects",
+      "signOut": "Sign out"
+    },
+    "language": "Language",
+    "search": "Search",
+    "shareProject": "Share project"
+  },
+  "footer": {
+    "about": "Velxio is a free, open-source circuit and microcontroller simulator that runs entirely in your browser. Arduino, ESP32, RP2040 and ATtiny85, with SPICE-accurate analog co-simulation. Built for makers, students and embedded engineers learning by doing. AGPLv3."
+  },
+  "landing": {
+    "hero": {
+      "titleLine1": "Arduino, ESP32 & Raspberry Pi.",
+      "titleAccent": "Right in your browser.",
+      "subtitle": "Write code, wire up components, hit run. 35 boards, an AI agent that builds circuits for you, real CPU emulation, full offline desktop app, AGPLv3 open source.",
+      "ctaPrimary": "Try Simulator Free Online →",
+      "ctaGithub": "View on GitHub",
+      "trustLine": "AI agent included · Works offline · Open source AGPLv3 · No signup needed",
+      "imageAlt": "Velxio editor with Arduino Uno traffic-light circuit"
+    },
+    "boards": {
+      "label": "Supported Hardware",
+      "titleLine1": "Every architecture.",
+      "titleLine2": "One tool.",
+      "subtitle": "35 boards across 6 CPU architectures — AVR8, ARM Cortex-M, ARM Cortex-A, RISC-V, Xtensa, and Linux. Including partner boards from Pimoroni, M5Stack, Seeed Studio and DFRobot. All running locally, no cloud needed."
+    },
+    "features": {
+      "label": "Features",
+      "title": "Everything you need.",
+      "subtitle": "A complete IDE, compiler, and multi-architecture simulator — running locally with no external services required.",
+      "spice": {
+        "title": "Real-Time SPICE Analog",
+        "desc": "ngspice-WASM engine — full Modified Nodal Analysis at ~60 Hz. Resistors, capacitors, op-amps, BJTs, MOSFETs, regulators behave like real silicon, not idealised models."
+      },
+      "engines": {
+        "title": "5 Emulation Engines",
+        "desc": "AVR8 (ATmega328P, ATmega2560, ATtiny85), RP2040 (ARM Cortex-M0+), RV32IMC (ESP32-C3 via QEMU), Xtensa LX6/LX7 (ESP32 via QEMU), and ARM Cortex-A53 (Raspberry Pi 3 Linux)."
+      },
+      "customChips": {
+        "title": "Custom Chips",
+        "desc": "Author your own integrated circuits in C, Rust, or AssemblyScript using the Wokwi Custom Chips API. Compile to WebAssembly and reuse across projects."
+      },
+      "components": {
+        "title": "100+ Components",
+        "desc": "SPICE-accurate analog parts plus 48+ wokwi visual components — LEDs, LCDs, ILI9341 TFT, servos, buzzers, ultrasonic sensors, keypads, NeoPixel strips."
+      },
+      "instruments": {
+        "title": "Live Instruments",
+        "desc": "Multi-channel oscilloscope, voltmeter, ammeter, signal generator. Drop on any node and watch waveforms update in real time as the simulation runs."
+      },
+      "monaco": {
+        "title": "Monaco Editor + arduino-cli",
+        "desc": "VS Code-grade C++ editor with multi-file workspace. Local arduino-cli compiles to real .hex / .uf2 / .bin files — no cloud round-trip."
+      }
+    },
+    "support": {
+      "title": "Support the project",
+      "subtitle": "Velxio is free and open source. If it saves you time, consider supporting its development.",
+      "ctaSponsors": "GitHub Sponsors",
+      "ctaPaypal": "Donate via PayPal"
+    },
+    "licensing": {
+      "label": "Licensing",
+      "title": "Free, with a commercial option.",
+      "subtitle": "AGPLv3 for the open-source release. A commercial license for teams that need to ship Velxio inside closed-source products.",
+      "opensource": {
+        "title": "Open source — AGPLv3",
+        "desc": "Free forever for personal use, education, research and self-hosting. Modify, fork and redistribute — your changes stay under AGPLv3 too.",
+        "cta": "View source on GitHub →"
+      },
+      "commercial": {
+        "badge": "Commercial",
+        "title": "Commercial license",
+        "desc": "For closed-source products, proprietary SaaS, or internal company use where AGPLv3 reciprocity is incompatible with your business model.",
+        "cta": "Contact for pricing →"
+      }
+    },
+    "ai": {
+      "label": "AI agent",
+      "title": "Powered by AI agents.",
+      "subtitle": "A multi-step agent runs inside the editor. It reads your canvas, writes code, places parts and wires them up — all driven by natural language. Backed by frontier LLMs auto-routed for cost and reliability.",
+      "cards": {
+        "wire": {
+          "title": "Drop & wire components",
+          "desc": "Ask \"add a button on D2 with a pull-up to 5V\". The agent picks the parts, drops them on the canvas, connects every pin and labels the wires."
+        },
+        "code": {
+          "title": "Generate working sketches",
+          "desc": "Describe what you want the board to do and the agent writes the Arduino / MicroPython code, compiles it, and loads the firmware — no copy-paste from the chat."
+        },
+        "debug": {
+          "title": "Diagnose live circuits",
+          "desc": "Stuck on a wiring bug? Share the canvas screenshot and the agent reads the schematic, runs a sim, and tells you which pin is wrong."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Pricing",
+      "title": "Free to run circuits. Pay for the AI.",
+      "subtitle": "The simulator stays free forever. Plans only raise the AI agent quota — credits roll over each day.",
+      "popular": "Most popular",
+      "tiers": {
+        "free": {
+          "name": "Free",
+          "tagline": "Discover the simulator + light AI help.",
+          "f1": "20 daily AI credits (up to 600/month)",
+          "f2": "All 30+ boards + 48+ components",
+          "f3": "Real CPU emulation, public projects",
+          "cta": "Get started"
+        },
+        "maker": {
+          "name": "Maker",
+          "tagline": "For makers shipping real circuits with AI help.",
+          "f1": "1,500 daily AI credits (up to 15,000/month)",
+          "f2": "Unlisted projects + Velxio Desktop (offline)",
+          "f3": "Unlimited ESP32, STM32 & Raspberry Pi run time",
+          "cta": "Start Maker"
+        },
+        "pro": {
+          "name": "Pro",
+          "tagline": "Private projects, GitHub Sync and BOM exports.",
+          "f1": "5,000 daily AI credits (up to 60,000/month)",
+          "f2": "Private projects + BOM CSV + schematic PNG",
+          "f3": "GitHub Sync + watermark-free embeds",
+          "cta": "Subscribe to Pro"
+        }
+      },
+      "classroomBanner": "Bringing Velxio into a course? Velxio for Classroom gives every student Pro access from $40/year.",
+      "classroomCta": "See classroom plans →"
+    }
+  },
+  "profile": {
+    "newProject": "New project",
+    "loading": "Loading…",
+    "empty": "No public projects yet.",
+    "private": "Private",
+    "copyLink": "Copy shareable link",
+    "notFound": "User not found."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "selfHosted": "This Velxio instance is self-hosted from the open-source image — all features are free for everyone using it.",
+    "hostedVersion": "The hosted version at <link>velxio.dev</link> offers an optional Pro tier that helps fund development.",
+    "sourceCode": "Source code is <link>MIT-licensed on GitHub</link>."
+  },
+  "admin": {
+    "loading": "Loading…",
+    "panel": "Admin panel",
+    "logout": "Logout",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "projects": "Projects",
+      "boards": "Boards"
+    },
+    "errors": {
+      "save": "Failed to save."
+    },
+    "editUser": {
+      "title": "Edit user",
+      "username": "Username",
+      "email": "Email",
+      "newPassword": "New password (leave blank to keep)",
+      "passwordPlaceholder": "Min. 8 characters",
+      "admin": "Admin",
+      "active": "Active",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "setup": {
+      "title": "Admin setup",
+      "body": "No admin account exists yet. Create the first admin user to proceed.",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "Passwords do not match.",
+      "creating": "Creating…",
+      "createAdmin": "Create admin",
+      "failed": "Failed to create admin."
+    },
+    "notAdmin": {
+      "title": "Admin access required",
+      "body": "You must be logged in as an admin to access this panel.",
+      "goLogin": "Go to login"
+    },
+    "users": {
+      "loadFailed": "Failed to load users.",
+      "deleteFailed": "Failed to delete user.",
+      "confirmDelete": "Delete user \"{{username}}\" and all their projects? This cannot be undone.",
+      "searchPlaceholder": "Search by username or email…",
+      "count_one": "{{count}} user",
+      "count_other": "{{count}} users",
+      "noResults": "No users found.",
+      "col": {
+        "username": "Username",
+        "email": "Email",
+        "role": "Role",
+        "status": "Status",
+        "projects": "Projects",
+        "compiles": "Compiles",
+        "runs": "Runs",
+        "boards": "Boards",
+        "country": "Country",
+        "lastActive": "Last active",
+        "joined": "Joined",
+        "actions": "Actions"
+      },
+      "actions": {
+        "activity": "Activity",
+        "edit": "Edit",
+        "delete": "Delete",
+        "resetAgentUsage": "Reset agent",
+        "resetAgentUsageTooltip": "Clear today's agent usage so the user can continue using the agent."
+      },
+      "confirmResetAgentUsage": "Reset agent quota for \"{{username}}\" (today, UTC)?",
+      "resetAgentUsageDone": "Reset agent quota for {{username}} — freed {{cycles}} cycle(s) across {{rows}} event row(s).",
+      "resetAgentUsageFailed": "Failed to reset agent usage."
+    },
+    "boards": {
+      "loadFailed": "Failed to load board metrics.",
+      "range": "Range:",
+      "byFamily": "By board family",
+      "byFqbn": "By exact FQBN",
+      "noData": "No data.",
+      "col": {
+        "family": "Family",
+        "fqbn": "FQBN",
+        "compiles": "Compiles",
+        "errors": "Errors",
+        "successRate": "Success rate",
+        "runs": "Runs",
+        "distinctUsers": "Distinct users",
+        "distinctProjects": "Distinct projects"
+      }
+    },
+    "dashboard": {
+      "loadFailed": "Failed to load metrics.",
+      "loadingMetrics": "Loading metrics…",
+      "unknown": "Unknown",
+      "kpi": {
+        "totalUsers": "Total users",
+        "totalProjects": "Total projects",
+        "compilesAllTime": "Compiles (all-time)",
+        "runsAllTime": "Runs (all-time)",
+        "newIn30d": "+{{count}} in 30d",
+        "successPct": "{{pct}}% success",
+        "dau": "active in last 24h",
+        "wau": "active in last 7d",
+        "mau": "active in last 30d",
+        "publicPrivate": "Public / Private"
+      },
+      "charts": {
+        "activityOverTime": "Activity over time",
+        "noActivity": "No activity yet in this range.",
+        "compilesByFamily": "Compiles by board family ({{days}}d)",
+        "diversityTitle": "How many board families per user",
+        "diversitySubtitle": "Pricing signal — multi-board users likely warrant paid tiers.",
+        "boardCount_one": "{{count}} board",
+        "boardCount_other": "{{count}} boards",
+        "noDataYet": "No data yet.",
+        "topFqbn": "Top boards by FQBN ({{days}}d)",
+        "topCountries": "Top countries ({{days}}d)",
+        "countriesSubtitle": "From Cloudflare's CF-IPCountry header. \"Users\" = current home country, \"Signups\" = where they registered, \"Active\" = distinct users with activity in this range.",
+        "noCountryData": "No country data yet (likely running outside Cloudflare).",
+        "topUsers": "Top users by compiles",
+        "topProjects": "Top projects by compiles"
+      },
+      "col": {
+        "country": "Country",
+        "users": "Users",
+        "signups": "Signups",
+        "activeRange": "Active ({{days}}d)",
+        "user": "User"
+      }
+    },
+    "activity": {
+      "loadFailed": "Failed to load activity.",
+      "title": "Daily activity — {{username}}",
+      "subtitle": "Per-day, per-project compile and run counts for this user.",
+      "noActivity": "No activity in the selected range.",
+      "projectCount_one": "{{count}} project",
+      "projectCount_other": "{{count}} projects",
+      "deletedProject": "(deleted project)",
+      "noProject": "(no project)",
+      "col": {
+        "date": "Date",
+        "saves": "Saves"
+      }
+    },
+    "projects": {
+      "loadFailed": "Failed to load projects.",
+      "deleteFailed": "Failed to delete project.",
+      "confirmDelete": "Delete project \"{{name}}\"? This cannot be undone.",
+      "searchPlaceholder": "Search by name or owner…",
+      "count_one": "{{count}} project",
+      "count_other": "{{count}} projects",
+      "noResults": "No projects found.",
+      "private": "private",
+      "public": "public",
+      "privateTitle": "Private project (admin view)",
+      "col": {
+        "name": "Name",
+        "owner": "Owner",
+        "board": "Board",
+        "visibility": "Visibility",
+        "compiles": "Compiles",
+        "runs": "Runs",
+        "updates": "Updates",
+        "lastCompile": "Last compile",
+        "updated": "Updated"
+      }
+    }
+  },
+  "examples": {
+    "heading": "Featured Projects",
+    "subtitle": "Explore and run example projects — organized by board",
+    "searchPlaceholder": "Search examples — try 'esp32 oled', 'blink', 'dht'…",
+    "searchLabel": "Search examples",
+    "clearSearch": "Clear search",
+    "clear": "Clear",
+    "matchCount_one": "{{count}} match",
+    "matchCount_other": "{{count}} matches",
+    "filters": {
+      "categoryLabel": "Category:",
+      "difficultyLabel": "Difficulty:",
+      "category": {
+        "all": "All",
+        "basics": "Basics",
+        "sensors": "Sensors",
+        "displays": "Displays",
+        "communication": "Communication",
+        "games": "Games",
+        "robotics": "Robotics",
+        "circuits": "Circuits"
+      },
+      "difficulty": {
+        "all": "All",
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      }
+    },
+    "copyLink": "Copy shareable link",
+    "empty": "No examples found with the selected filters",
+    "emptyForQuery": "No examples found for \"{{query}}\" with the selected filters",
+    "resetFilters": "Reset filters",
+    "installing": "Installing libraries ({{done}}/{{total}})",
+    "loadingExample": "Loading example...",
+    "notFound": "Example \"{{id}}\" not found.",
+    "browseAll": "Browse all examples"
+  },
+  "starBanner": {
+    "ariaLabel": "Star Velxio on GitHub",
+    "title": "Enjoying Velxio?",
+    "body": "A star on GitHub helps more developers discover the project — it only takes 2 seconds!",
+    "title2": "One quick favor?",
+    "body2": "Velxio is free and open-source. A star on GitHub is the simplest way to support it and help more people find the project.",
+    "cta": "Star on GitHub",
+    "dismiss": "Dismiss"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "to continue to Velxio",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "signIn": "Sign in",
+      "signingIn": "Signing in…",
+      "or": "or",
+      "continueGoogle": "Continue with Google",
+      "noAccount": "Don't have an account?",
+      "show": "Show",
+      "hide": "Hide",
+      "loading": "Signing in…",
+      "submit": "Sign in",
+      "failed": "Login failed."
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Start building for free",
+      "username": "Username",
+      "usernamePlaceholder": "e.g. alice",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Confirm password",
+      "show": "Show",
+      "hide": "Hide",
+      "create": "Create account",
+      "creating": "Creating account…",
+      "loading": "Creating account…",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "or": "or",
+      "errors": {
+        "reserved": "That username is reserved.",
+        "usernameRules": "Username must be 3-30 chars (a-z, 0-9, _, -)",
+        "passwordTooShort": "Password must be at least 8 characters.",
+        "failed": "Registration failed."
+      }
+    }
+  },
+  "quotaModal": {
+    "titleFree": "You've hit today's free limit",
+    "titlePaid": "You've reached your daily limit",
+    "bodyFree": "Free accounts get {{cap}} AI messages a day. Pro ($15/mo) gives you {{proCap}}/day — {{multiplier}}× the cap. Or wait until your quota resets.",
+    "bodyPaid": "Your {{plan}} plan allows {{cap}} messages per day. Upgrade to a higher tier or wait for the reset.",
+    "today": "Today",
+    "thisMonth": "This month",
+    "resets": "Resets",
+    "ctaUpgrade": "Upgrade to Pro — $15/mo",
+    "ctaSeePlans": "See plans",
+    "ctaWait": "Wait until reset"
+  },
+  "editor": {
+    "share": {
+      "title": "Share project",
+      "copy": "Copy",
+      "close": "Close",
+      "updateFailed": "Could not update visibility — please try again.",
+      "privateWarning": "Private projects are only visible to you and your collaborators.",
+      "invitePlaceholder": "Search user by username or email…",
+      "invite": "Invite",
+      "collaborators": "Collaborators",
+      "loadingCollaborators": "Loading collaborators…",
+      "noCollaborators": "No collaborators yet. Invite someone to collaborate!",
+      "owner": "Owner",
+      "ownerBadge": "Owner",
+      "remove": "Remove",
+      "permission": {
+        "read": "Can view",
+        "write": "Can edit",
+        "admin": "Admin"
+      },
+      "inviteSuccess": "{{username}} has been invited as a collaborator.",
+      "invited": "Invited",
+      "inviteFailed": "Failed to send invitation.",
+      "alreadyCollaborator": "This user is already a collaborator.",
+      "noPermissionInvite": "You don't have permission to invite collaborators.",
+      "userNotFound": "User not found.",
+      "searchError": "Failed to search users.",
+      "permissionUpdated": "Permission updated to \"{{permission}}\".",
+      "updated": "Updated",
+      "updatePermissionFailed": "Failed to update permission.",
+      "noPermissionManage": "You don't have permission to manage collaborators.",
+      "collaboratorNotFound": "Collaborator not found.",
+      "confirmRemove": "Remove \"{{name}}\" as a collaborator? They will lose access to this project.",
+      "removeCollaborator": "Remove collaborator",
+      "removedSuccess": "{{name}} has been removed from collaborators.",
+      "removed": "Removed",
+      "removeFailed": "Failed to remove collaborator.",
+      "noPermissionRemove": "You don't have permission to remove collaborators.",
+      "noPermissionVisibility": "You don't have permission to change visibility.",
+      "visibilityUpdated": "Visibility changed to \"{{visibility}}\".",
+      "visibility": {
+        "publicLabel": "Public",
+        "publicHint": "Anyone can find this project on velxio.dev.",
+        "unlistedLabel": "Unlisted",
+        "unlistedHint": "Hidden from search and the gallery — only accessible via the share link.",
+        "privateLabel": "Private",
+        "privateHint": "Only you can see this project.",
+        "public": "Public",
+        "unlisted": "Unlisted",
+        "private": "Private"
+      },
+      "duplicate": {
+        "title": "Duplicate project",
+        "subtitle": "Create a copy of this project in your account.",
+        "name": "Name",
+        "namePlaceholder": "My project (copy)",
+        "description": "Description (optional)",
+        "descriptionPlaceholder": "Add a description…",
+        "visibility": "Visibility",
+        "duplicate": "Duplicate",
+        "duplicating": "Duplicating…",
+        "duplicated": "Duplicated",
+        "success": "\"{{name}}\" has been duplicated.",
+        "failed": "Failed to duplicate project.",
+        "noPermission": "You don't have permission to duplicate this project.",
+        "notFound": "Project not found."
+      },
+      "collaboration": {
+        "connected": "Connected",
+        "connecting": "Connecting…",
+        "disconnected": "Disconnected",
+        "synced": "Synced",
+        "syncing": "Syncing…",
+        "peers": "{{count}} peer{{count, plural, one {} other {s}}}",
+        "peersShort": "peers",
+        "peersLabel": "Peers",
+        "collaboratorsLabel": "Collaborators",
+        "syncedLabel": "Synced",
+        "activeCollaborators": "Active collaborators",
+        "collaboratorsList": "Collaborators will appear here",
+        "reconnecting": "Reconnecting…",
+        "reconnectFailed": "Failed to reconnect. Retrying…",
+        "offline": "Offline — changes will sync when reconnected"
+      }
+    }
+  },
+  "teacher": {
+    "dashboard": "Teacher Dashboard",
+    "unauthorized": "Teacher Access Required",
+    "unauthorizedDesc": "You must be logged in as a teacher to access this page.",
+    "loadError": "Failed to load classrooms.",
+    "createError": "Failed to create classroom.",
+    "deleteError": "Failed to delete classroom.",
+    "deleteConfirm": "Are you sure you want to delete this classroom? This cannot be undone.",
+    "joinPrompt": "Enter the classroom join code:",
+    "joinClassroom": "Join Classroom",
+    "createClassroom": "Create Classroom",
+    "createFirstClassroom": "Create your first classroom",
+    "noClassrooms": "No classrooms yet",
+    "noClassroomsDesc": "Create your first classroom to start managing students and exercises.",
+    "noExercises": "No exercises yet",
+    "noDescription": "No description",
+    "code": "Code",
+    "students": "Students",
+    "exercises": "Exercises",
+    "groups": "Groups",
+    "settings": "Settings",
+    "open": "Open",
+    "delete": "Delete",
+    "create": "Create",
+    "creating": "Creating…",
+    "back": "Back",
+    "edit": "Edit",
+    "manage": "Manage",
+    "name": "Name",
+    "namePlaceholder": "e.g. Physics 101",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe your classroom…",
+    "subject": "Subject",
+    "subjectPlaceholder": "e.g. Physics, Computer Science",
+    "semester": "Semester",
+    "semesterPlaceholder": "e.g. Fall 2024",
+    "role": {
+      "student": "Student",
+      "ta": "Teaching Assistant",
+      "teacher": "Teacher"
+    },
+    "enrollmentStatus": {
+      "pending": "Pending",
+      "active": "Active",
+      "removed": "Removed",
+      "dropped": "Dropped"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "students": "Students",
+      "exercises": "Exercises",
+      "groups": "Groups",
+      "settings": "Settings"
+    },
+    "stats": {
+      "students": "Students",
+      "exercises": "Exercises",
+      "groups": "Groups",
+      "pending": "Pending Invitations"
+    },
+    "recentExercises": "Recent Exercises",
+    "student": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "actions": "Actions",
+      "remove": "Remove"
+    },
+    "exercise": {
+      "title": "Title",
+      "type": "Type",
+      "status": "Status",
+      "dueDate": "Due Date",
+      "submissions": "Submissions",
+      "actions": "Actions",
+      "edit": "Edit",
+      "create": "Create Exercise",
+      "createTitle": "Create Exercise",
+      "titlePlaceholder": "e.g. LED Blink Circuit",
+      "descriptionPlaceholder": "Describe the exercise…",
+      "instructionsPlaceholder": "Detailed instructions…",
+      "points": "Max Points",
+      "dueDate": "Due Date",
+      "allowGroup": "Allow Group Submission",
+      "maxGroupSize": "Max Group Size",
+      "lateSubmission": "Allow Late Submission",
+      "latePenalty": "Late Penalty (%)",
+      "starterProject": "Starter Project",
+      "noExercises": "No exercises yet. Create one to get started!"
+    },
+    "groups": {
+      "title": "Groups",
+      "create": "Create Group",
+      "name": "Group Name",
+      "description": "Description",
+      "maxMembers": "Max Members",
+      "members": "Members",
+      "manage": "Manage",
+      "noGroups": "No groups yet. Create one to organize students!"
+    },
+    "settings": {
+      "title": "Settings",
+      "name": "Name",
+      "description": "Description",
+      "subject": "Subject",
+      "semester": "Semester",
+      "code": "Join Code",
+      "dangerZone": "Danger Zone",
+      "deleteClassroom": "Delete Classroom",
+      "deleteConfirm": "This will permanently delete the classroom and all its data. This action cannot be undone."
+    }
+  },
+  "student": {
+    "dashboard": "Student Dashboard",
+    "unauthorized": "Student Access Required",
+    "unauthorizedDesc": "You must be logged in as a student to access this page.",
+    "loadError": "Failed to load classrooms.",
+    "joinError": "Failed to join classroom.",
+    "joinPrompt": "Enter the classroom join code:",
+    "joinClassroom": "Join Classroom",
+    "join": "Join",
+    "joinCode": "Join Code",
+    "joinCodePlaceholder": "e.g. ABC123XY",
+    "noClassrooms": "No classrooms yet",
+    "noClassroomsDesc": "Join a classroom using a code from your teacher to get started.",
+    "noExercises": "No exercises yet",
+    "noDescription": "No description",
+    "code": "Code",
+    "exercises": "Exercises",
+    "myClasses": "My Classes",
+    "myExercises": "My Exercises",
+    "mySubmissions": "My Submissions",
+    "joinButton": "Join Classroom",
+    "tabs": {
+      "myclasses": "My Classes",
+      "myexercises": "My Exercises",
+      "mysubmissions": "My Submissions"
+    },
+    "exercise": {
+      "title": "Title",
+      "type": "Type",
+      "dueDate": "Due Date",
+      "status": "Status",
+      "actions": "Actions",
+      "view": "View"
+    },
+    "submission": {
+      "exercise": "Exercise",
+      "status": "Status",
+      "submittedAt": "Submitted",
+      "grade": "Grade",
+      "actions": "Actions",
+      "view": "View",
+      "grading": "Grading",
+      "notFound": "Submission not found.",
+      "loadError": "Failed to load submission.",
+      "saveError": "Failed to save submission.",
+      "gradeError": "Failed to grade submission.",
+      "gradedSuccess": "Submission graded successfully.",
+      "saved": "Saved",
+      "graded": "Graded",
+      "returned": "Returned to student",
+      "saveDraft": "Save Draft",
+      "submitGrades": "Submit Grades",
+      "returnToStudent": "Return to Student",
+      "notSubmitted": "Not submitted yet",
+      "submitted": "Submitted",
+      "submittedAt": "Submitted",
+      "overallFeedback": "Overall Feedback",
+      "feedbackPlaceholder": "Enter overall feedback for the student…",
+      "teacherFeedback": "Teacher Feedback",
+      "mySubmission": "My Submission",
+      "mySubmissions": "My Submissions",
+      "detailedGrades": "Detailed Grades",
+      "criterion": "Criterion",
+      "maxPoints": "Max Points",
+      "earnedPoints": "Earned Points",
+      "feedback": "Feedback",
+      "feedbackPlaceholder": "Enter feedback for this criterion…",
+      "total": "Total"
+    }
+  },
+  "projects": {
+    "title": "My Projects",
+    "newProject": "New project",
+    "loading": "Loading projects…",
+    "loadFailed": "Failed to load projects.",
+    "noDescription": "No description",
+    "board": "Board",
+    "updated": "Updated",
+    "owner": "Owner",
+    "filter": {
+      "mine": "Mine",
+      "shared": "Shared with me",
+      "public": "Public"
+    },
+    "empty": {
+      "mine": "No projects yet. Create your first project!",
+      "shared": "No projects shared with you.",
+      "public": "No public projects yet."
+    },
+    "visibility": {
+      "public": "Public",
+      "unlisted": "Unlisted",
+      "private": "Private"
+    }
+  },
+  "news": {
+    "kicker": "What's new",
+    "readMore": "Read more",
+    "gotIt": "Got it",
+    "close": "Close"
+  },
+  "common": {
+    "error": "Error",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "loading": "Loading…",
+    "saving": "Saving…"
+  }
+}
