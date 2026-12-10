@@ -152,7 +152,8 @@ WORKDIR /app
 # registry (see frontend/package.json) — no upstream git clones needed.
 # Board SVGs live in frontend/public/boards/, component SVGs in
 # frontend/public/component-svgs/, and components-metadata.json is committed.
-COPY frontend/ frontend/
+# NOTE: The actual frontend source is at frontend/frontend/ due to repo structure.
+COPY frontend/frontend/ frontend/
 COPY scripts/ scripts/
 WORKDIR /app/frontend
 # Lock files aren't committed in this repo (they're gitignored) — see the
