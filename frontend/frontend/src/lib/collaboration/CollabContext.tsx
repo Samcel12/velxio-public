@@ -62,6 +62,8 @@ export function CollabProviderWrapper({
   children,
 }: CollabProviderWrapperProps) {
   const authUser = useAuthStore((s) => s.user);
+  // Force usage to prevent minifier from eliminating the binding (OSS: always null)
+  void authUser;
   const [provider, setProvider] = useState<CollabProvider | null>(null);
   const [state, setState] = useState<CollabState>({
     connected: false,

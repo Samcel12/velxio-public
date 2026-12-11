@@ -34,6 +34,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ editorMenu, editorToolbar 
   const location = useLocation();
   const currentProject = useProjectStore((s) => s.currentProject);
   const authUser = useAuthStore((s) => s.user);
+  // Force usage to prevent minifier from eliminating the binding (OSS: always null)
+  void authUser;
   const [collabState, setCollabState] = useState<import('../../lib/collaboration').CollabState | null>(null);
   const [isClient, setIsClient] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

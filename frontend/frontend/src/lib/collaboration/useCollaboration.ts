@@ -62,6 +62,8 @@ import * as Y from 'yjs';
 export function useCollaboration(options: UseCollaborationOptions): UseCollaborationReturn {
   const { projectId, autoConnect = true, signalingUrl, onConnect, onDisconnect, onUserJoin, onUserLeave } = options;
   const authUser = useAuthStore((s) => s.user);
+  // Force usage to prevent minifier from eliminating the binding (OSS: always null)
+  void authUser;
 
   const [state, setState] = useState<CollabState>({
     connected: false,

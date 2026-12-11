@@ -291,6 +291,9 @@ interface SimulatorCanvasProps {
 export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
   const { t } = useTranslation();
   const isTouchDevice = useIsCoarsePointer();
+  const authUser = useAuthStore((s) => s.user);
+  // Force usage to prevent minifier from eliminating the binding (OSS: always null)
+  void authUser;
   // Mirror to a ref so the long-lived touch handler effect (deps deliberately
   // narrow to avoid rebinding listeners on every render) can read the latest
   // value without listing it as a dep.
