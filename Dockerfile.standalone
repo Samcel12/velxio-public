@@ -146,6 +146,8 @@ RUN mkdir -p /root/.espressif/tools/mkspiffs/0.2.3/mkspiffs \
 # ---- Stage 1: Build frontend and third-party ----
 FROM node:20 AS frontend-builder
 
+ARG VITE_PRO_BUILD
+
 WORKDIR /app
 
 # avr8js, rp2040js and @wokwi/elements are pulled directly from the npm
@@ -166,7 +168,7 @@ WORKDIR /app/frontend
 RUN npm install -g npm@11 --no-audit --no-fund \
  && rm -f package-lock.json \
  && npm install --include=optional \
- && npm run build:docker
+ && VITE_PRO_BUILD=${VITE_PRO_BUILD} npm run build:docker
 
 
 # ---- Stage 2: Final Production Image ----
